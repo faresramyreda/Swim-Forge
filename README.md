@@ -1,153 +1,243 @@
+<div align="center">
+
+<img src="src/app/icon.svg" width="84" alt="Swimforge logo">
+
 # SWIMFORGE
 
-World Class Swimming Coach & Gym & Nutrition
+**World Class Swimming Coach & Gym & Nutrition**
 
-A swimming companion: goals and meets, a conservative training plan, check-ins, and frame-by-frame video review with honest measurements.
+Know what to swim next, and why. Plan your training, time your technique frame by frame, and arrive at your meet ready.
 
-## [Download the offline app: Swimforge-Offline.html](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html)
+### [Download the app](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html)
 
-One file, 10 MB. No installation, no server and no internet needed.
+Free. One file. Works without internet. Nothing to install.
 
-1. Open the link above and select **Download raw file** (the arrow icon at the top right of the file). GitHub may say the file is too large to preview. That is normal.
-2. Double-click the downloaded file to open it in Chrome or Edge on a computer.
-3. Choose **Explore a sample** to look around, or **Set up my profile** to begin.
+[Start in 2 minutes](#start-in-2-minutes) | [Step-by-step guide](#step-by-step-guide) | [Film a good clip](#film-a-good-clip) | [Questions](#questions-and-answers) | [Developers](docs/DEVELOPERS.md)
 
-Your data stays in your own browser. [More about the offline file](#the-offline-file)
+<img src="docs/screenshots/review.gif" width="860" alt="Stepping through a race start frame by frame, then reading the report">
 
-![Landing page with a start you can drag through](docs/screenshots/landing.jpg)
+<sub>A race start, reviewed one frame at a time. The clip is a drawing made for testing, and every name and time in these pictures is invented.</sub>
 
-> The swimmer, times and sessions in these screenshots are invented, and the video is a drawing made for testing.
+</div>
 
-**Contents:** [Offline file](#the-offline-file) | [Start it](#start-it) | [How to use it](#how-to-use-it) | [Film a good clip](#film-a-good-clip) | [Common problems](#common-problems) | [Optional services](#what-needs-an-outside-service) | [For developers](#architecture)
+## What it does for you
 
-## The offline file
-
-[**Swimforge-Offline.html**](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html) is the whole app in one 10 MB file. Download it, then double-click it. It needs no installation, server or internet.
-
-- **Browser:** use the latest Chrome or Edge on a computer. It has been tested in Chrome. Firefox and Safari have not been tested, and may not read every video format.
-- **Your data** stays in that browser on that device. Use **Settings**, then **Save a backup**, to protect it or move it.
-- **Not included:** AI model answers, AVI files, and links that open on another device. To send a plan or report to a coach, save its page as a PDF.
-
-Build it yourself with `npm run build:offline`. It appears in `dist/`. Test it with `npm run test:offline`.
-
-## Start it
-
-You need three free programs:
-
-| Program | Windows | Mac | Ubuntu or Debian |
-|---|---|---|---|
-| Node.js 22+ | [nodejs.org](https://nodejs.org) | [nodejs.org](https://nodejs.org) | [nodejs.org](https://nodejs.org) |
-| Python 3.10+ | [python.org](https://www.python.org/downloads/) | [python.org](https://www.python.org/downloads/) | `sudo apt install python3 python3-venv` |
-| FFmpeg | `winget install ffmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg` |
-
-Then, in a terminal:
-
-```bash
-git clone https://github.com/faresramyreda/Swim-Forge
-cd Swim-Forge
-npm install
-npm run setup:worker     # Python packages for video processing, needed once
-npm run dev              # database, video worker and web app together
-```
-
-Open **http://localhost:3000**. Press `Ctrl+C` in the terminal to stop. Next time, only `npm run dev` is needed.
-
-Your data stays on your computer, in the `.data` folder. For a faster version, run `npm run build` once, then use `npm start`.
-
-## How to use it
-
-### 1. Look around first
-
-Choose **Explore a sample account** on the first page. It opens a filled-in account with a plan, race times and two reviewed clips. Change anything you like: it is private to you and is deleted after seven days.
-
-### 2. Create your account
-
-Choose **Create account**, then answer seven short steps: age range, swimming level, events and best times, a normal week, equipment, next meet, and height and weight. Most can be skipped.
-
-- Enter the week you swim **now**, not the one you hope for. The plan never goes above it.
-- Height and weight are optional and never affect the plan.
-
-**Under 18?** Go to **Settings**, choose **Create guardian link**, and send it to a parent or guardian. Plans and sharing open once they approve. Video also needs them to allow video storage on the same page.
-
-While the app runs only on your computer, its links open only on that computer. Let your guardian or coach use it there, or [deploy the app](#deploy) to send links to other people.
-
-### 3. Set goals and add a meet
-
-On **My goals**, choose **Add a goal**. There are three kinds: next session, this season and long term. A goal with a target time shows the gap to your recorded best, and suggests a talk with your coach when the gap is large.
-
-Choose **Add a meet** for a countdown and training phases built around the date.
-
-![Goals for the next session and this season](docs/screenshots/goals.jpg)
-
-### 4. Create your training plan
-
-On the **Dashboard**, choose **Create my plan**. You get four weeks of pool sessions and dryland work, with rest days and a lighter week where it fits.
-
-![Dashboard with the meet countdown, today's session and the weekly focus](docs/screenshots/dashboard.jpg)
-
-**Training plan** shows every week. The orange line marks today.
-
-![Training plan by week](docs/screenshots/plan.jpg)
-
-- **Share with my coach** makes a link where they can comment, approve and lock the plan.
-- **Lock plan** stops any change until you unlock it.
-- **Rebuild from today** makes a new plan after you change your profile or meets. Logged sessions are kept.
-
-### 5. Do a session and log it
-
-Open a session to see the sets, why it is in the plan, and what to do with less time. Afterwards, choose **Log as completed** or **I missed this one**. Missed sessions are never added back.
-
-![A session with its sets and the log form](docs/screenshots/session.jpg)
-
-### 6. Check in
-
-**Check-ins** takes about a minute a day: how it went, energy, sleep, and any pain or illness. There is a short weekly review on the same page.
-
-![Daily check-in](docs/screenshots/checkin.jpg)
-
-- After poor sleep, low energy or hard sessions, a **suggestion** may appear for lighter days. Nothing changes until you accept it.
-- If you report pain, illness, dizziness or unusual fatigue, **training pauses** and sessions are hidden until you confirm that you are ready.
-
-### 7. Review a video
-
-**Upload.** On **Video analysis**, choose **Upload a clip**. Pick the file, trim it if you want, and describe what is in it. Say **Yes** if the start signal or the 15 m marker is in the clip, because those unlock the start measurements.
-
-![Describing a clip before upload](docs/screenshots/upload.jpg)
-
-**Events.** Processing takes a few seconds for a short clip. Then move to the exact frame and choose what happens in it.
-
-![Marking events on exact frames](docs/screenshots/video-events.jpg)
-
-| To do this | Use |
+| | |
 |---|---|
-| Move one frame | Left and right arrow keys, after clicking the video |
-| Move ten frames | Shift with an arrow key |
-| Play or pause | Space |
-| Jump anywhere | Click the dark lane under the video |
-| Use the detected start beep | **Listen**, then **Use this signal** |
-| Get help with the first movement | **Find first movement for me**, then draw a box around the swimmer on the block |
+| **A plan that fits your life** | Four weeks of pool and dryland sessions, built from the days and distances you already do |
+| **Video review with real numbers** | Reaction time, 15 m time, breakout distance, kick tempo, stroke rate and turn times, each with its uncertainty |
+| **One clear thing to work on** | Up to three priorities per clip, each with a cue to remember and a drill to try |
+| **Your road to the meet** | A countdown, training phases and goals you can act on in the next session |
+| **Progress you can see** | Personal bests, race history and how your technique numbers change |
+| **Care for the swimmer** | Pain or illness pauses the plan. No calorie counts, weight targets or streaks |
 
-Not sure what counts as a breakout or a catch? Open **How each event is defined**.
+It supports your coach. It does not replace one, or a doctor.
 
-**Distance.** Choose **Add a reference**, click a pool marking on the swimmer's lane, and type its distance from the wall. Three or more correct for perspective.
+## Start in 2 minutes
 
-![Setting the scale from pool markings](docs/screenshots/video-distance.jpg)
+You need a computer with **Chrome** or **Edge**.
 
-**Technique.** Answer what you can see, ideally with your coach. Choose **Can't see** when you are unsure.
+1. **Open** the [download page](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html).
+2. **Select "Download raw file"**, the arrow icon at the top right of the file. GitHub may say the file is too big to show. That is normal.
+3. **Double-click** the downloaded file, `Swimforge-Offline.html`. If it opens in another browser, right-click it and choose **Open with**, then Chrome or Edge.
+4. **Choose "Explore a sample"** to see every page filled in, or set up your own profile.
 
-![Technique checklist](docs/screenshots/video-technique.jpg)
+![The first page](docs/screenshots/start.jpg)
 
-**Report.** Choose **Finish and save report**. You get up to three things to work on, each with a cue and a drill, and every measurement with its method, uncertainty and confidence. The top points also appear on your dashboard and shape your next plan.
+**1** Tick the box. **2** Set up your own profile. **3** Or look around a sample first. You can do both.
 
-![A finished report](docs/screenshots/video-report.jpg)
+> [!TIP]
+> Keep the file in a folder you will not delete, and bookmark it once it is open.
 
-**Compare.** With two finished reports, choose **Compare clips**. The table tells you when a change is too small to trust.
+## Find what you need
+
+| I want to... | Go to |
+|---|---|
+| Set up my profile | [Step 1](#step-1-set-up-your-profile) |
+| Add a race or a goal | [Step 2](#step-2-add-your-goals-and-your-next-meet) |
+| Get a training plan | [Step 3](#step-3-create-your-training-plan) |
+| Log a session | [Step 4](#step-4-swim-it-then-log-it) |
+| Say how I feel today | [Step 5](#step-5-check-in) |
+| Analyse a video | [Step 6](#step-6-review-a-video) |
+| See if I am improving | [Step 7](#step-7-follow-your-progress) |
+| Ask a question about my training | [Step 8](#step-8-ask-the-companion) |
+| Show my coach | [Step 9](#step-9-share-with-your-coach) |
+| Protect my data | [Step 10](#step-10-save-a-backup) |
+
+---
+
+# Step-by-step guide
+
+The orange numbers in each picture match the notes under it.
+
+## Step 1. Set up your profile
+
+Choose **Set up my profile** and answer seven short screens. Only your name and age range are required.
+
+![Describing a normal week](docs/screenshots/setup.jpg)
+
+**1** Enter what you swim **now**, not what you hope to swim. The plan never goes above it.<br>
+**2** Choose the days you can train, and the days you want free.
+
+Not sure about something? Choose **Skip for now**. You can change everything later in **Settings**.
+
+<details>
+<summary><strong>Are you under 18? Read this</strong></summary>
+
+<br>
+
+A parent or guardian approves the app before plans and video open.
+
+1. Go to **Settings** and choose **Open the approval page**, then **Open it on this device**.
+2. Hand the computer to your parent or guardian.
+3. They read what the app does, add their name, and choose whether videos are allowed.
+
+</details>
+
+## Step 2. Add your goals and your next meet
+
+Open **My goals**.
+
+![Goals](docs/screenshots/goals.jpg)
+
+**1** Add a goal. Start with one thing for your next session, such as "streamline off every wall".<br>
+**2** Goals are grouped: next session, this season and long term.<br>
+**3** A goal with a target time shows how far you are from your best. A large gap suggests a talk with your coach.
+
+Then scroll down and choose **Add a meet**.
+
+![Adding a meet](docs/screenshots/meet.jpg)
+
+**1** Name the meet. **2** Pick the first day and the pool. **3** Add your events. Target times are optional, written like `58.90` or `2:08.50`. **4** Save.
+
+## Step 3. Create your training plan
+
+On the **Dashboard**, choose **Create my plan**. From then on, this is your home page:
+
+![The dashboard](docs/screenshots/dashboard.jpg)
+
+**1** Days to your meet, with the training phases drawn as one length of a pool.<br>
+**2** Your next session, and why it is there.<br>
+**3** The one-minute check-in.<br>
+**4** The one technique point to think about this week.
+
+See all four weeks in **Training plan**:
+
+![The training plan](docs/screenshots/plan.jpg)
+
+**1** Share it with your coach. **2** Lock it, so nothing changes. **3** Rebuild it after you change your profile or meets. Logged sessions are kept. **4** Select any session to open it.
+
+## Step 4. Swim it, then log it
+
+![A session](docs/screenshots/session.jpg)
+
+**1** The sets, from warm-up to cool-down. Write them down or take a picture for the pool.<br>
+**2** Afterwards, say how long and how hard it was, then choose **Log as completed**.<br>
+**3** Short on time, or no pool? Here is what to do instead.
+
+Missed one? Choose **I missed this one** and move on. Missed sessions are never added back.
+
+## Step 5. Check in
+
+Open **Check-ins**. It takes about a minute.
+
+![The daily check-in](docs/screenshots/checkin.jpg)
+
+**1** Say how today went. **2** Rate your energy and sleep. **3** Be honest about pain or illness. **4** Save.
+
+- **Tired for a few days?** A suggestion for lighter sessions may appear. Nothing changes until you accept it.
+- **Pain, illness, dizziness or unusual fatigue?** Training pauses until you confirm that you are ready. Tell your coach, and a parent or guardian if you are under 18.
+
+## Step 6. Review a video
+
+This is the heart of the app. A clip of 10 to 30 seconds is enough. Allow about 10 minutes for your first one. See [how to film it](#film-a-good-clip).
+
+### 6.1 Add the clip
+
+Open **Video analysis**, choose **Upload a clip** and pick your video. It stays on your computer.
+
+![Describing the clip](docs/screenshots/upload.jpg)
+
+**1** Say where the camera was. **2** Choose what to look at. **3** Answer **Yes** if the beep or the 15 m marker is in the clip, because those unlock the start times.
+
+Tick the two permission boxes and choose **Add and process**. A 10-second clip takes a few seconds. Keep the window open until it finishes.
+
+### 6.2 Mark the key moments
+
+![Marking events](docs/screenshots/video-events.jpg)
+
+**1** Step one frame at a time. **2** The exact time and frame. **3** Choose what happens in this frame. **4** For a breakout, then click the swimmer's head in the picture.
+
+| Faster with the keyboard | |
+|---|---|
+| Left or right arrow | One frame (click the video first) |
+| Shift and an arrow | Ten frames |
+| Space | Play or pause |
+
+**Let the app help:** choose **Use this signal** when it finds the start beep. Then choose **Find first movement for me** and draw a box around the swimmer on the block. Check its suggestion before you use it.
+
+<details>
+<summary><strong>Which moments should I mark?</strong></summary>
+
+<br>
+
+| To measure | Mark |
+|---|---|
+| Reaction time | Start signal, first movement |
+| Start to 15 m | Start signal, head passes 15 m |
+| Underwater time | Water entry (or push-off), breakout |
+| Breakout distance | Breakout, then set the scale in 6.3 |
+| Kick tempo | At least three underwater kicks |
+| Stroke rate and tempo | At least two entries of the same hand. Four or more cycles are better |
+| Catch timing | Every catch you can see |
+| Turn duration | Rotation starts, push-off |
+
+Unsure what counts? Open **How each event is defined** under your marks.
+
+</details>
+
+### 6.3 Set the scale
+
+Only needed for breakout distance.
+
+![Setting the scale](docs/screenshots/video-distance.jpg)
+
+**1** Choose **Add a reference**. **2** Click a marking on the swimmer's lane and type its distance from the wall. **3** Repeat until it says the perspective scale is ready. That takes at least three.
+
+### 6.4 Say what you see
+
+![The technique checklist](docs/screenshots/video-technique.jpg)
+
+**1** Answer each point, with your coach if you can. **2** Choose **Can't see** when you are not sure. A guess makes the report worse.
+
+### 6.5 Read your report
+
+![The report](docs/screenshots/video-report.jpg)
+
+**1** Save the report. **2** Your one focus for the next session. **3** How far to trust this clip. **4** What to work on, with a cue and a drill for each point.
+
+Scroll down for the numbers. Every one says how it was measured and how exact it is. If something could not be measured, the report says why.
+
+![Measurements with their uncertainty](docs/screenshots/video-measurements.jpg)
+
+### 6.6 Compare two clips
+
+Film the same skill again a few weeks later, from the same place. With two saved reports, choose **Compare clips**.
 
 ![Comparing two clips](docs/screenshots/compare.jpg)
 
-### 8. Follow your progress
+The last column tells you whether a change is real or too small to tell.
 
-**Progress** shows personal bests, race history, sessions per week and video measurements. Add times one by one, or choose **Import CSV** with a file like this:
+## Step 7. Follow your progress
+
+![Progress](docs/screenshots/progress.jpg)
+
+**1** Import many times at once from a CSV file. **2** Add one time, with splits if you have them. **3** Select an event to see its history.
+
+<details>
+<summary><strong>What the CSV file should look like</strong></summary>
+
+<br>
 
 ```csv
 date,distance,stroke,course,time,meet
@@ -155,114 +245,127 @@ date,distance,stroke,course,time,meet
 2026-11-11,200,freestyle,lcm,2:10.38,Autumn open
 ```
 
-`course` is `lcm` (50 m pool), `scm` (25 m) or `scy` (25 yards). The `meet` column is optional.
+`course` is `lcm` for a 50 m pool, `scm` for 25 m, or `scy` for 25 yards. `meet` is optional. The app shows you the rows before it saves them.
 
-![Personal bests and race history](docs/screenshots/progress.jpg)
+</details>
 
-### 9. Ask the companion
-
-**Training companion** answers from your own records: your next session, your progress, a training term, or questions to take to your coach. It sends pain, weight and supplement questions to the right person instead of answering them.
+## Step 8. Ask the companion
 
 ![The training companion](docs/screenshots/companion.jpg)
 
-### 10. Work with your coach
+Try one of these:
 
-Your coach needs no account. They open your link, read the plan or the video report, and leave a comment. Links last 30 days, and you can end them in **Settings** under **Active links**.
+- *What is my next session, and why?*
+- *How am I doing this week?*
+- *What should I ask my coach?*
+- *What does taper mean?*
 
-![What a coach sees](docs/screenshots/coach-view.jpg)
+It answers from your own records with built-in rules. It is not a person, and it sends questions about pain, weight or supplements to the right people.
 
-### On a phone, and in the dark
+## Step 9. Share with your coach
 
-The layout adapts to small screens, and the moon button switches to the dark theme.
+On a plan or a video report, choose **Share with my coach**, then **Make the coach's page** and **Open it on this device**.
 
-![Four pages on a phone](docs/screenshots/mobile.jpg)
+![The coach's page](docs/screenshots/coach-view.jpg)
+
+**1** Choose **Print or save as PDF** to send it by email or message. If your coach is with you, they can also comment, approve and lock the plan right there.
+
+## Step 10. Save a backup
+
+> [!IMPORTANT]
+> Your data lives only in your browser. Clearing browsing data can erase it. Save a backup every week or two.
+
+Open **Settings** and scroll to **Backup**.
+
+![Backup and restore](docs/screenshots/backup.jpg)
+
+**1** Save everything, including videos, to one file. Keep it somewhere private, because it is not encrypted. **2** Restore it here or on another computer. Restoring replaces what is in that browser.
+
+---
+
+## A good week with Swimforge
+
+| When | What | Time |
+|---|---|---|
+| Every day | Check in, then look at the next session | 1 minute |
+| After training | Log the session | 1 minute |
+| Once a week | Do the weekly review in **Check-ins**, and choose one priority | 3 minutes |
+| Every 3 or 4 weeks | Film the same skill from the same place, review it and compare | 10 minutes |
+| Every week or two | Save a backup | 1 minute |
 
 ## Film a good clip
 
-- Use a tripod, or rest the phone on something solid. Distances need a still camera.
-- Film at **60 frames per second or more**, in good light, with the whole swimmer in view.
-- Upload the original file. Exported slow motion cannot be timed.
-- Ask permission from anyone who can be recognised.
+**Do**
+
+- Put the phone on a tripod or something solid. Distances need a still camera.
+- Film at 60 frames per second or more, in good light.
+- Keep the whole swimmer in view, and start at least one second before the beep.
+- Ask everyone who can be recognised for permission.
+
+**Avoid**
+
+- Slow-motion exports. Use the original file, or times will be refused.
+- Zooming, following the swimmer, or cutting the clip together.
 
 | To review | Film from |
 |---|---|
-| Start and 15 m | The side, level with the block, in one recording that includes the beep and the 15 m marker |
+| Start and 15 m | The side, level with the block, in one recording with the beep and the 15 m marker |
 | Underwater and breakout | The side, with lane or floor markings visible |
 | Stroke and catch | Underwater, from the side or front quarter, for at least five cycles |
 | Head and breathing | The side or front quarter, for at least three breaths |
 | Flip turn | The side at the wall, from the last strokes in to the breakout |
 
-## Common problems
+## Questions and answers
 
-| What you see | What to do |
-|---|---|
-| "Video processing is off" in the terminal | Install FFmpeg, run `npm run setup:worker`, then start the app again |
-| A clip stays on "Waiting for a worker" | Same as above. The clip is safe and starts once the worker runs |
-| A measurement says it is not available | Open "not available, and why" in the report. It names the missing mark or the filming problem |
-| Port 3000 is in use | Set another one: `PORT=3001 npm run dev` (Mac, Linux or Git Bash) |
-| You forgot your password | Set `DATABASE_URL` to your database, keep the app running, and run `npm run reset-password -- name@example.com`. For the built-in database it is `postgres://swim:swim@127.0.0.1:5544/swimforge` |
+<details><summary><strong>The file opened as text or code</strong></summary><br>
 
-## What needs an outside service
+You opened GitHub's raw view. Go back to the [download page](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html), use the arrow icon to download the file, then open it from your Downloads folder.
 
-| Feature | Without setup | To turn it on |
-|---|---|---|
-| Accounts, goals, plan, check-ins, progress | Works | Nothing |
-| Video processing and measurements | Works | FFmpeg and Python, as above |
-| Companion chat | Answers from built-in rules and your records, and says so | `AI_API_KEY` (see `.env.example`), then the swimmer turns on AI processing in Settings |
-| AI technique suggestions | Hidden | As above, with a model that accepts images and `AI_VISION=true` |
-| Cloud video storage | Files on local disk | `STORAGE_DRIVER=s3` and the `S3_` values |
-| Email | Not included. Guardian and coach links are copied by hand. Reset a password with `npm run reset-password -- name@example.com` | Would need an email provider |
+</details>
+<details><summary><strong>It says Swimforge is already open</strong></summary><br>
 
-## How video analysis works
+Another window or tab has it open. Use that one, or close it and reload. This protects your data.
 
-The worker reads every frame and the sound. It reports frame timing, dropped frames, edits, slow motion, sharpness and camera movement, and finds start beeps. A person then confirms key events on exact frames. The app calculates times, distances and rates from those marks.
+</details>
+<details><summary><strong>My data is gone</strong></summary><br>
 
-**It does not recognise technique or track joints by itself.** Technique points come from a person's answers to a checklist, or from an AI model's suggestions, which are labelled until a person confirms them. Force and catch strength are never reported.
+Check that you are in the same browser and the same browser profile, and not in a private window. If the browsing data was cleared, restore your last backup in **Settings**.
 
-Accuracy has been checked against two drawn clips with known event times, not real pool footage. Expect real splash, glare and noise to make automatic suggestions weaker. Marks you confirm by eye are unaffected.
+</details>
+<details><summary><strong>My video could not be processed</strong></summary><br>
 
-- `src/lib/video/measure.ts`: every metric, its method, its uncertainty and when it refuses to answer
-- `src/lib/video/checklist.ts`: technique points, cues and priority weights
-- `worker/analyze.py`: frame, sound and motion processing
+Use the latest Chrome or Edge. If it still fails, export the clip as an H.264 MP4 and add it again. On an iPhone, choosing **Most Compatible** under Settings, Camera, Formats avoids the problem for future clips. AVI files are not supported.
 
-## Architecture
+</details>
+<details><summary><strong>A measurement says it is not available</strong></summary><br>
 
-```
-Browser ── Next.js (pages and API) ── PostgreSQL ── video workers (Python, OpenCV, FFmpeg)
-   └────────── signed, expiring links ────────── private storage (disk or S3) ──┘
-```
+Open **not available, and why** in the report. It names the missing mark, or the filming problem to fix next time.
 
-- **Next.js, React, TypeScript, Tailwind.** One codebase for pages and API. Every API handler goes through `src/lib/api.ts`: sign-in, same-origin check, rate limit, validation.
-- **PostgreSQL with Drizzle.** Drizzle replaces Prisma because its migrations need no downloaded engine. The schema is in `src/db/schema.ts`.
-- **The queue is a table.** Workers claim jobs with `FOR UPDATE SKIP LOCKED`, so there is no Redis to run. A crashed worker's clip returns to the queue after 90 seconds, for up to three attempts.
-- **Python for video.** One decode pass makes both the playback copy and the analysis frames.
+</details>
+<details><summary><strong>How do I get a newer version?</strong></summary><br>
 
-### Handling more video
+Save a backup first. Then download the new file and open it in the same browser. Your data should still be there. If not, restore the backup.
 
-Run more workers: `WORKER_PROCESSES=4`, or start `python worker/main.py` on more machines with the same database and S3 storage. The web app never decodes video. In testing on two CPU cores, 12 clips of 10 seconds (7,560 frames at 720p) took about 30 seconds.
+</details>
+<details><summary><strong>Can I use it on a phone, or in Firefox or Safari?</strong></summary><br>
 
-## Safety rules in code
+The offline file has been tested in Chrome on a computer. Phones, Firefox and Safari have not been tested, and may not read every video.
 
-- Plans never exceed the sessions, minutes or distance a swimmer reports. Suggestions can only reduce load, and change nothing until accepted. A locked plan cannot be changed.
-- Symptoms in a check-in hide all sessions until the swimmer resumes.
-- Chat questions about weight, pain, supplements, breath-holds and similar get fixed replies before any AI model is called (`src/lib/safety.ts`).
-- Under 18, plans, video and sharing need a guardian's approval. Their identity cannot be verified.
+</details>
+<details><summary><strong>Is anything sent to the internet?</strong></summary><br>
 
-## Deploy
+No. The app makes no network requests. Links to outside sources open only if you select them. There is no password, so anyone who can use your browser profile can open it.
 
-Docker: set `DB_PASSWORD` and `APP_SECRET`, then `docker compose up --build`. Add workers with `--scale worker=4`.
+</details>
 
-Without Docker: set the values in `.env.example`, run `npm run db:migrate`, `npm run build` and `npx next start`, and run `python worker/main.py` beside it. Use HTTPS, back up the database, and keep the storage bucket private. For S3, allow `GET` and `PUT` from your domain in the bucket's CORS settings, with the `content-type` and `range` headers.
+## Please know
 
-Before real swimmers use it, have a qualified coach review the training templates, and get legal advice on children's data in your country.
+- **It supports people, it does not replace them.** Have a coach review the plan before you follow it. Stop if something hurts, and see a professional.
+- **You confirm the key moments.** The app reads every frame and does the timing, but it does not judge technique by itself.
+- **Video accuracy has been checked on two drawn clips** with known times, not yet on real pool footage. Compare with a stopwatch or your coach when a number matters.
+- **No result is promised.** It never guarantees a time or a qualification.
+- **Independent.** Some ideas are paraphrased from public talks by coach Bob Bowman, with sources listed in the app. He did not design it and does not endorse it.
 
-## Tests
+## For developers
 
-```bash
-npm test                 # measurement, plan and safety rules
-npm run test:worker      # video processing (pip install pytest)
-npm run build && npx playwright install chromium && npm run test:e2e
-npm run test:services    # S3, AI providers, crash recovery, load (pip install "moto[server]")
-```
-
-After a schema change, run `npm run db:generate`.
+There is also a full version with accounts, a database, video workers, and sharing across devices. Setup, architecture, tests and deployment are in **[docs/DEVELOPERS.md](docs/DEVELOPERS.md)**.
