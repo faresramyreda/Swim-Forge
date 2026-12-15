@@ -1,15 +1,13 @@
 import { randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { and, eq, lt } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { CONSENT_VERSION, hashPassword, newToken, type CurrentUser } from "./auth";
 import { createPlan, ensureEvent } from "./data";
 import { addDays, monday, parseTime } from "./format";
+import { sampleClip } from "./samples";
 import { writeObject } from "./storage";
 import type { ChecklistAnswers, ClipEvent, ClipMeta } from "./video/types";
 
-const clip = async (n: string) => ({ bytes: await readFile(path.join(process.cwd(), "samples", `${n}.mp4`)), truth: JSON.parse(await readFile(path.join(process.cwd(), "samples", `${n}.json`), "utf8")) });
 /** A private, disposable account filled with invented data. The worker deletes it after seven days. */
 export async function createDemo(today: string) {
   const [u] = await db.insert(s.user).values({ email: `sample-${randomUUID()}@example.invalid`, passwordHash: await hashPassword(newToken()), isDemo: true }).returning();
@@ -34,8 +32,8 @@ export async function createDemo(today: string) {
   const meta: ClipMeta = { stroke: "freestyle", distance: 100, course: "lcm", view: "side_above", direction: "left_to_right", modes: ["start", "underwater", "stroke"], hasStartSignal: true, has15m: true, hasWallMarks: true, hasSyncedTiming: false, playback: "normal", trimStart: null, trimEnd: null };
   const yes = (a: "yes" | "no" | "partly") => ({ answer: a, source: "person" as const });
   for (const [name, title, ago, checklist] of [["start-a", "Start, October (drawn sample)", 62, { start_set: yes("yes"), start_line: yes("yes"), streamline: yes("partly"), kick_chest: yes("yes"), breakout_stroke: yes("no"), reach: yes("yes") }], ["start-b", "Start, this month (drawn sample)", 4, { start_set: yes("yes"), start_line: yes("yes"), streamline: yes("yes"), kick_chest: yes("yes"), breakout_stroke: yes("partly"), reach: yes("yes") }]] as [string, string, number, ChecklistAnswers][]) {
-    const { bytes, truth } = await clip(name), id = randomUUID(), key = `${userId}/${id}/original.mp4`; await writeObject(key, bytes, "video/mp4");
-    const events: ClipEvent[] = truth.events.map((e: Omit<ClipEvent, "id" | "source">) => ({ ...e, id: randomUUID(), source: "marked" }));
+    const { bytes, truth } = await sampleClip(name), id = randomUUID(), key = `${userId}/${id}/original.mp4`; await writeObject(key, bytes, "video/mp4");
+    const events: ClipEvent[] = (truth.events as Omit<ClipEvent, "id" | "source">[]).map((e) => ({ ...e, id: randomUUID(), source: "marked" }));
     await db.insert(s.videoUpload).values({ id, userId, title, recordedOn: addDays(today, -ago), storageKey: key, mime: "video/mp4", sizeBytes: bytes.length, status: "queued", meta, synthetic: true });
     const [a] = await db.insert(s.videoAnalysis).values({ userId, videoId: id, events, calibration: { points: truth.calibration, frame: 0 }, checklist, reportedAt: new Date(Date.now() - ago * 86_400_000) }).returning();
     await db.insert(s.job).values({ userId, videoId: id, kind: "process" });

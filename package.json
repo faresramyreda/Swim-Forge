@@ -16,7 +16,9 @@
     "reset-password": "node --import tsx scripts/reset-password.ts",
     "setup:worker": "node scripts/setup-worker.mjs",
     "samples": "python3 scripts/make_sample_clips.py samples",
-    "test:services": "node tests/integration/services.mjs"
+    "test:services": "node tests/integration/services.mjs",
+    "build:offline": "node scripts/build-offline.mjs",
+    "test:offline": "playwright test -c playwright.offline.config.ts"
   },
   "keywords": [],
   "author": "",
@@ -38,12 +40,16 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "mediabunny": "^1.66.7",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",

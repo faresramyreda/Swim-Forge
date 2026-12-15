@@ -65,12 +65,9 @@ export async function readAll(key: string): Promise<Buffer> {
   if (driver === "s3") { const r = await s3().fetch(s3Url(key)); if (!r.ok) throw new Error(`Storage returned ${r.status}`); return Buffer.from(await r.arrayBuffer()); }
   const h = await open(file(key)); try { return await h.readFile(); } finally { await h.close(); }
 }
-export async function writeObject(key: string, data: Buffer, mime: string) {
+export async function writeObject(key: string, data: Uint8Array, mime: string) {
   if (driver === "s3") { const r = await s3().fetch(s3Url(key), { method: "PUT", body: new Uint8Array(data), headers: { "content-type": mime } }); if (!r.ok) throw new Error(`Storage returned ${r.status}`); return; }
   const f = file(key); await mkdir(path.dirname(f), { recursive: true }); const h = await open(f, "w"); await h.writeFile(data); await h.close();
 }
-/** Container signatures. The worker still decodes the file before anything trusts it. */
-export function looksLikeVideo(h: Buffer) {
-  return h.subarray(4, 8).toString("latin1") === "ftyp" || h.readUInt32BE(0) === 0x1a45dfa3 || (h.subarray(0, 4).toString("latin1") === "RIFF" && h.subarray(8, 12).toString("latin1") === "AVI ") || ["moov", "mdat", "wide"].includes(h.subarray(4, 8).toString("latin1"));
-}
+export { looksLikeVideo } from "./video/container";
 export const VIDEO_TYPES: Record<string, string> = { "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "video/x-matroska": "mkv", "video/x-msvideo": "avi", "video/x-m4v": "m4v" };

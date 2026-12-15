@@ -8,7 +8,17 @@ A swimming companion: goals and meets, a conservative training plan, check-ins, 
 
 > The swimmer, times and sessions in these screenshots are invented, and the video is a drawing made for testing.
 
-**Contents:** [Start it](#start-it) | [How to use it](#how-to-use-it) | [Film a good clip](#film-a-good-clip) | [Common problems](#common-problems) | [Optional services](#what-needs-an-outside-service) | [For developers](#architecture)
+**Contents:** [Offline file](#the-offline-file) | [Start it](#start-it) | [How to use it](#how-to-use-it) | [Film a good clip](#film-a-good-clip) | [Common problems](#common-problems) | [Optional services](#what-needs-an-outside-service) | [For developers](#architecture)
+
+## The offline file
+
+[**Swimforge-Offline.html**](Swimforge-Offline.html) is the whole app in one 10 MB file. Open that link, choose **Download raw file** (the arrow icon at the top right of the file), then double-click the downloaded file. It needs no installation, server or internet.
+
+- **Browser:** use the latest Chrome or Edge on a computer. It has been tested in Chrome. Firefox and Safari have not been tested, and may not read every video format.
+- **Your data** stays in that browser on that device. Use **Settings**, then **Save a backup**, to protect it or move it.
+- **Not included:** AI model answers, AVI files, and links that open on another device. To send a plan or report to a coach, save its page as a PDF.
+
+Build it yourself with `npm run build:offline`. It appears in `dist/`. Test it with `npm run test:offline`.
 
 ## Start it
 

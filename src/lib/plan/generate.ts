@@ -68,7 +68,7 @@ const T: Record<string, Template> = {
     skill: () => ["6 x streamline push and glide", "Breathe whenever you need to. Never practise long breath-holds"], why: { any: "Starts and turns improve with short, fresh practice.", race: "With the meet closer, starts and turns get their own session." } },
   quality: { title: "Controlled pace set", purpose: "Hold good technique while working a little harder.", effort: "Moderate to strong, in control. Stop the set if technique falls apart.", hard: true,
     main: (c) => [set(c, c.rep, "strong but even", c.rest + 10), "The last repeat should look like the first"],
-    skill: (c) => [`4 x 25 m build, keeping ${c.focus}`], why: { any: "Controlled work teaches you to hold your stroke when you are tired.", development: "This phase adds a little more time at a strong, controlled effort." } },
+    skill: (c) => [`4 x 25 m, building speed, thinking about ${c.focus}`], why: { any: "Controlled work teaches you to hold your stroke when you are tired.", development: "This phase adds a little more time at a strong, controlled effort." } },
   race: { title: "Race rhythm", purpose: "Learn the rhythm you want on race day.", effort: "Race rhythm for short distances, with long rest.", hard: true,
     main: (c) => [set(c, 25, "at the rhythm you want to race at", c.rest + 30, 0.4), set(c, 50, "easy", 30, 0.6), "Practise your finish: last five metres with your head down"],
     skill: () => ["4 x 15 m fast off the wall, 45 s rest"], why: { any: "Short race-rhythm swims with long rest let you practise speed without wearing you down.", race: "This phase makes race rhythm feel familiar.", taper: "A few short fast swims keep you sharp while total work drops." } },

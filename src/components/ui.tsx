@@ -1,9 +1,9 @@
 "use client";
-import { useRouter } from "next/navigation"; import { createContext, useContext, useEffect, useId, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react"; import { AlertTriangle, Check, Info, X } from "lucide-react";
+import { useRouter } from "next/navigation"; import { createContext, useContext, useEffect, useId, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react"; import { AlertTriangle, Check, Info, X } from "lucide-react"; import { goTo, offline, shareUrl } from "@/lib/platform";
 export class RequestError extends Error { constructor(m: string, public fields: Record<string, string> = {}, public status = 0) { super(m); } }
 export async function api<T = unknown>(url: string, method = "POST", body?: unknown): Promise<T> {
   const r = await fetch(url, { method, headers: body === undefined ? {} : { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }).catch(() => { throw new RequestError("You seem to be offline. Check your connection and try again."); });
-  const j = await r.json().catch(() => ({})); if (!r.ok) { if (r.status === 401 && !url.includes("/auth/") && !url.includes("/account")) location.href = "/login"; throw new RequestError(j.error ?? "Something went wrong. Try again.", j.fields, r.status); } return j as T;
+  const j = await r.json().catch(() => ({})); if (!r.ok) { if (r.status === 401 && !url.includes("/auth/") && !url.includes("/account")) goTo("/login"); throw new RequestError(j.error ?? "Something went wrong. Try again.", j.fields, r.status); } return j as T;
 }
 const bus = new EventTarget(); export const toast = (text: string, bad = false) => bus.dispatchEvent(new CustomEvent("t", { detail: { text, bad } }));
 export function Toaster() {
@@ -61,10 +61,11 @@ export function ActionButton({ url, method = "POST", body, children, done, class
   return <button className={className} disabled={a.busy} onClick={() => a.run(() => api(url, method, body), { done, to })}>{children}</button>;
 }
 export function CopyLink({ path }: { path: string }) {
-  const [url, set] = useState(path); useEffect(() => set(new URL(path, location.href).toString()), [path]);
+  const [url, set] = useState(path); useEffect(() => set(shareUrl(path)), [path]);
+  if (offline) return <a href={url} className="btn btn-main">Open it on this device</a>;
   return <div className="flex flex-wrap gap-2"><input readOnly value={url} aria-label="Link" onFocus={(e) => e.target.select()} className="field min-w-0 flex-1 text-sm" /><button className="btn btn-main" onClick={() => navigator.clipboard.writeText(url).then(() => toast("Link copied"), () => toast("Select the link and copy it", true))}>Copy link</button></div>;
 }
 export function ShareWithCoach({ scope, targetId, label = "Share with my coach" }: { scope: "plan" | "report"; targetId: string; label?: string }) {
   const a = useAction(), [open, set] = useState(false), [link, setLink] = useState<string | null>(null);
-  return <><button className="btn btn-line" onClick={() => set(true)}>{label}</button><Dialog open={open} onClose={() => { set(false); setLink(null); }} title="Share with your coach"><p className="mb-4">Anyone with this link can view {scope === "plan" ? "this plan, comment, and approve it" : "this report and its video, and comment"} for 30 days. You can stop sharing in Settings.</p><ErrorLine error={a.error} />{link ? <CopyLink path={link} /> : <button className="btn btn-main" disabled={a.busy} onClick={async () => { const r = await a.run(() => api<{ path: string }>("/api/share", "POST", { scope, targetId }), { refresh: false }); if (r) setLink(r.path); }}>Create link</button>}</Dialog></>;
+  return <><button className="btn btn-line" onClick={() => set(true)}>{label}</button><Dialog open={open} onClose={() => { set(false); setLink(null); }} title="Share with your coach"><p className="mb-4">{offline ? "The offline app lives on this device, so open the coach's page here and hand it over. To send it, open the page and save it as a PDF." : <>Anyone with this link can view {scope === "plan" ? "this plan, comment, and approve it" : "this report and its video, and comment"} for 30 days. You can stop sharing in Settings.</>}</p><ErrorLine error={a.error} />{link ? <CopyLink path={link} /> : <button className="btn btn-main" disabled={a.busy} onClick={async () => { const r = await a.run(() => api<{ path: string }>("/api/share", "POST", { scope, targetId }), { refresh: false }); if (r) setLink(r.path); }}>{offline ? "Make the coach's page" : "Create link"}</button>}</Dialog></>;
 }

@@ -2,6 +2,7 @@ import { sql as q } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/db";
+import { offline } from "./platform";
 import { currentUser, type CurrentUser } from "./auth";
 
 export class ApiError extends Error { constructor(public status: number, message: string, public fields?: Record<string, string>) { super(message); } }
@@ -10,6 +11,7 @@ type Opts<B extends z.ZodType> = { body?: B; limit?: [name: string, max: number,
 type Args<B extends z.ZodType> = { user: CurrentUser; body: z.output<B>; params: Record<string, string>; req: Request };
 
 export async function rateLimit(key: string, max: number, seconds: number) {
+  if (offline) return;
   const [row] = await db.execute<{ count: number }>(q`insert into rate_limit (key, window_start, count) values (${key}, now(), 1)
     on conflict (key) do update set count = case when rate_limit.window_start < now() - make_interval(secs => ${seconds}) then 1 else rate_limit.count + 1 end,
     window_start = case when rate_limit.window_start < now() - make_interval(secs => ${seconds}) then now() else rate_limit.window_start end returning count`);
