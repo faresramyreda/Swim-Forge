@@ -4,6 +4,16 @@ World Class Swimming Coach & Gym & Nutrition
 
 A swimming companion: goals and meets, a conservative training plan, check-ins, and frame-by-frame video review with honest measurements.
 
+## [Download the offline app: Swimforge-Offline.html](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html)
+
+One file, 10 MB. No installation, no server and no internet needed.
+
+1. Open the link above and select **Download raw file** (the arrow icon at the top right of the file). GitHub may say the file is too large to preview. That is normal.
+2. Double-click the downloaded file to open it in Chrome or Edge on a computer.
+3. Choose **Explore a sample** to look around, or **Set up my profile** to begin.
+
+Your data stays in your own browser. [More about the offline file](#the-offline-file)
+
 ![Landing page with a start you can drag through](docs/screenshots/landing.jpg)
 
 > The swimmer, times and sessions in these screenshots are invented, and the video is a drawing made for testing.
@@ -12,7 +22,7 @@ A swimming companion: goals and meets, a conservative training plan, check-ins, 
 
 ## The offline file
 
-[**Swimforge-Offline.html**](Swimforge-Offline.html) is the whole app in one 10 MB file. Open that link, choose **Download raw file** (the arrow icon at the top right of the file), then double-click the downloaded file. It needs no installation, server or internet.
+[**Swimforge-Offline.html**](https://github.com/faresramyreda/Swim-Forge/blob/main/Swimforge-Offline.html) is the whole app in one 10 MB file. Download it, then double-click it. It needs no installation, server or internet.
 
 - **Browser:** use the latest Chrome or Edge on a computer. It has been tested in Chrome. Firefox and Safari have not been tested, and may not read every video format.
 - **Your data** stays in that browser on that device. Use **Settings**, then **Save a backup**, to protect it or move it.
