@@ -1,0 +1,2 @@
+import { eq } from "drizzle-orm"; import { z } from "zod"; import { db, schema as s } from "@/db"; import { route } from "@/lib/api";
+export const PATCH = route({ body: z.object({ dailyPrompt: z.boolean(), weeklyPrompt: z.boolean(), meetCountdown: z.boolean() }).partial().refine((v) => Object.keys(v).length, "Nothing to change.") }, async ({ user, body }) => { await db.update(s.notificationPreference).set(body).where(eq(s.notificationPreference.userId, user.id)); });

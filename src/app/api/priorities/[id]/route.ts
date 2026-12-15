@@ -1,0 +1,2 @@
+import { and, eq } from "drizzle-orm"; import { z } from "zod"; import { db, schema as s } from "@/db"; import { notFound, route, uuid } from "@/lib/api";
+export const PATCH = route({ body: z.object({ status: z.enum(["active", "done"]) }) }, async ({ user, params, body }) => { const r = await db.update(s.techniquePriority).set(body).where(and(eq(s.techniquePriority.id, uuid(params.id)), eq(s.techniquePriority.userId, user.id))).returning(); if (!r.length) throw notFound(); });

@@ -1,0 +1,3 @@
+import { and, eq } from "drizzle-orm"; import { z } from "zod"; import { db, schema as s } from "@/db"; import { notFound, route } from "@/lib/api"; import { timeZone } from "@/lib/auth"; import { createPlan } from "@/lib/data"; import { todayIn } from "@/lib/format";
+export const POST = route({ limit: ["plan", 20, 600] }, async ({ user }) => ({ id: (await createPlan(user, todayIn(await timeZone()))).id }));
+export const PATCH = route({ body: z.object({ locked: z.boolean() }) }, async ({ user, body }) => { const r = await db.update(s.trainingPlan).set(body.locked ? { lockedAt: new Date() } : { lockedAt: null }).where(and(eq(s.trainingPlan.userId, user.id), eq(s.trainingPlan.active, true))).returning(); if (!r.length) throw notFound(); });

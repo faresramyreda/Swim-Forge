@@ -1,0 +1,4 @@
+numpy>=1.26
+opencv-python-headless>=4.9
+psycopg[binary]>=3.2
+boto3>=1.34

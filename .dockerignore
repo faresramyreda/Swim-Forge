@@ -1,0 +1,7 @@
+node_modules
+.next
+.data
+.venv
+.git
+.env*
+test-results

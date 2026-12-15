@@ -1,0 +1,13 @@
+import { and, eq } from "drizzle-orm"; import { z } from "zod"; import { db, schema as s } from "@/db"; import { ApiError, notFound, route, uuid } from "@/lib/api"; import { removeVideo, video } from "@/lib/data"; import { signedRead } from "@/lib/storage"; import { calibration, checklist, clipEvent, clipMeta } from "@/lib/video/schema"; import { frameTime } from "@/lib/video/measure";
+import type { ChecklistAnswers } from "@/lib/video/types";
+export const GET = route({}, async ({ user, params }) => { const v = await video(user.id, uuid(params.id)); if (!v) throw notFound(); const { storageKey: _a, proxyKey, posterKey, ...rest } = v; return { ...rest, urls: { video: proxyKey ? await signedRead(proxyKey) : null, poster: posterKey ? await signedRead(posterKey) : null } }; });
+export const PATCH = route({ body: z.object({ title: z.string().trim().min(1).max(80), meta: clipMeta, events: z.array(clipEvent).max(600), calibration: calibration.nullable(), checklist }).partial() }, async ({ user, params, body }) => {
+  const v = await video(user.id, uuid(params.id)); if (!v?.analysis) throw notFound();
+  if (body.title || body.meta) await db.update(s.videoUpload).set({ ...(body.title ? { title: body.title } : {}), ...(body.meta ? { meta: { ...body.meta, trimStart: v.meta.trimStart, trimEnd: v.meta.trimEnd } } : {}) }).where(eq(s.videoUpload.id, v.id));
+  const auto = v.analysis.auto; if (body.events && !auto) throw new ApiError(409, "Wait until processing finishes before you mark events.");
+  // Times always come from the file's own frame timestamps. A detected signal keeps its finer audio time.
+  const events = body.events?.map((e) => { if (e.frame >= auto!.probe.frames) throw new ApiError(422, "A mark is past the end of the clip."); const heard = e.source === "audio" ? auto!.startSignals.find((x) => Math.abs(x.t - e.t) < 0.002) : null; return { ...e, t: heard?.t ?? frameTime(auto!, e.frame), source: heard ? ("audio" as const) : e.source === "audio" ? ("marked" as const) : e.source }; });
+  const set = { ...(events ? { events } : {}), ...(body.calibration !== undefined ? { calibration: body.calibration } : {}), ...(body.checklist ? { checklist: body.checklist as ChecklistAnswers } : {}) };
+  if (Object.keys(set).length) await db.update(s.videoAnalysis).set(set).where(eq(s.videoAnalysis.id, v.analysis.id));
+});
+export const DELETE = route({}, async ({ user, params }) => db.transaction(async (tx) => { const [v] = await tx.select().from(s.videoUpload).where(and(eq(s.videoUpload.id, uuid(params.id)), eq(s.videoUpload.userId, user.id))); if (!v) throw notFound(); await removeVideo(tx, v); }));

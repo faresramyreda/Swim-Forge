@@ -1,0 +1,26 @@
+# docker compose up --build            Scale video processing: docker compose up --scale worker=4
+x-env: &env
+  DATABASE_URL: postgres://swim:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/swimforge
+  APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+  APP_URL: ${APP_URL:-http://localhost:3000}
+  STORAGE_DRIVER: local
+  STORAGE_DIR: /data
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: swim, POSTGRES_PASSWORD: "${DB_PASSWORD}", POSTGRES_DB: swimforge }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "swim", "-d", "swimforge"], interval: 3s, retries: 20 }
+  web:
+    build: .
+    environment: { <<: *env, AI_PROVIDER: "${AI_PROVIDER:-anthropic}", AI_API_KEY: "${AI_API_KEY:-}", AI_MODEL: "${AI_MODEL:-}", AI_BASE_URL: "${AI_BASE_URL:-}", AI_VISION: "${AI_VISION:-false}" }
+    ports: ["3000:3000"]
+    volumes: [clips:/data]
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 5s, retries: 20 }
+  worker:
+    build: { context: ., dockerfile: worker/Dockerfile }
+    environment: *env
+    volumes: [clips:/data]
+    depends_on: { web: { condition: service_healthy } }
+volumes: { db: {}, clips: {} }

@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@theme inline {
+  --color-page: var(--page); --color-surface: var(--surface); --color-sunk: var(--sunk); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+  --color-blue: var(--blue); --color-onblue: var(--onblue); --color-pale: var(--pale); --color-buoy: var(--buoy); --color-deep: var(--deep); --color-good: var(--good); --color-warn: var(--warn); --color-bad: var(--bad); --color-field: var(--field);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif; --font-display: "Familjen Grotesk Variable", "Hanken Grotesk Variable", sans-serif;
+}
+:root { color-scheme: light; --page:#f2f8fb; --surface:#fff; --sunk:#e6f0f6; --ink:#0b2239; --muted:#48627a; --line:#cfdfe9; --field:#7d97ab; --blue:#125e96; --onblue:#fff; --pale:#dceef8; --buoy:#f2a31b; --deep:#0c3556; --good:#17704d; --warn:#8a5200; --bad:#b3261e;
+  --w1:#2f86b8; --w2:#1b6a9c; --w3:#12507c; --w4:#0e3f64; --w5:#3f7f95; --s1:#125e96; --s2:#7aa3c0; }
+[data-theme=dark] { color-scheme: dark; --page:#071725; --surface:#0d2336; --sunk:#0a1c2c; --ink:#e7f1f8; --muted:#9db6c9; --line:#1f3d55; --field:#56758d; --blue:#6dbcec; --onblue:#06192a; --pale:#12344f; --buoy:#f5b13d; --deep:#0b2b46; --good:#62cf9d; --warn:#f0b65a; --bad:#ff9a90; --s1:#6dbcec; --s2:#37607f; }
+html { font-size: 16px; } html[data-large] { font-size: 18.5px; }
+body { background: var(--page); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; } p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--buoy); outline-offset: 2px; border-radius: 4px; }
+button, [role=button], summary { cursor: pointer; } button:disabled { cursor: not-allowed; }
+@layer components {
+  .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: 999px; font-weight: 600; border: 1.5px solid transparent; transition: background-color .15s, border-color .15s; }
+  .btn:disabled { opacity: .55; }
+  .btn-main { background: var(--blue); color: var(--onblue); } .btn-main:hover:not(:disabled) { background: color-mix(in oklab, var(--blue) 88%, var(--ink)); }
+  .btn-line { border-color: var(--field); color: var(--ink); background: transparent; } .btn-line:hover:not(:disabled) { background: var(--pale); }
+  .btn-text { color: var(--blue); padding-inline: .5rem; } .btn-text:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+  .btn-bad { border-color: var(--bad); color: var(--bad); } .btn-bad:hover:not(:disabled) { background: color-mix(in oklab, var(--bad) 10%, transparent); }
+  .btn-sm { min-height: 2.25rem; padding: .3rem .85rem; font-size: .9rem; }
+  .field { width: 100%; min-height: 2.75rem; border: 1.5px solid var(--field); border-radius: 10px; background: var(--surface); padding: .5rem .75rem; color: var(--ink); } .field[aria-invalid=true] { border-color: var(--bad); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+  .link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  /* The lane: a pool seen from above. Used wherever the app shows distance in time. */
+  .lane { position: relative; background: var(--deep); color: #fff; overflow: hidden; isolation: isolate; }
+  .lane::before, .lane::after { content: ""; position: absolute; inset-inline: 0; height: 7px; z-index: 3; background: repeating-linear-gradient(90deg, #f7fbfd 0 14px, transparent 14px 18px, #8fc4e2 18px 32px, transparent 32px 36px); } .lane::before { top: 0; } .lane::after { bottom: 0; }
+  .tline { position: absolute; left: 14px; right: 14px; top: 50%; height: 8px; margin-top: -4px; background: rgb(4 20 34 / .55); z-index: 1; } .tline::before, .tline::after { content: ""; position: absolute; top: -10px; width: 8px; height: 28px; background: inherit; } .tline::before { left: 0; } .tline::after { right: 0; }
+}
+@keyframes drift { to { transform: translate3d(-120px, 0, 0); } } .water { animation: drift 14s linear infinite alternate; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } } html[data-calm] *, html[data-calm] ::before, html[data-calm] ::after { animation: none !important; transition: none !important; }
+@media print { .noprint { display: none !important; } body { background: #fff; } .panel { border: 0; } }

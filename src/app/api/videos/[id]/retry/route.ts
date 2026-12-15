@@ -1,0 +1,2 @@
+import { and, eq } from "drizzle-orm"; import { db, schema as s } from "@/db"; import { notFound, route, uuid } from "@/lib/api";
+export const POST = route({ limit: ["retry", 10, 600] }, async ({ user, params }) => db.transaction(async (tx) => { const [v] = await tx.update(s.videoUpload).set({ status: "queued" }).where(and(eq(s.videoUpload.id, uuid(params.id)), eq(s.videoUpload.userId, user.id), eq(s.videoUpload.status, "failed"))).returning(); if (!v) throw notFound(); await tx.insert(s.job).values({ userId: user.id, videoId: v.id, kind: "process" }); }));

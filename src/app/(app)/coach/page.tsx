@@ -1,0 +1,4 @@
+import { asc, eq } from "drizzle-orm"; import { db, schema as s } from "@/db"; import { consents, isMinor, requireUser } from "@/lib/auth"; import { provider } from "@/lib/ai/provider"; import { PageHead } from "@/components/bits"; import { Chat } from "@/components/chat";
+export const metadata = { title: "Training companion" };
+export default async function Page() { const u = await requireUser(), [m, c] = await Promise.all([db.select().from(s.chatMessage).where(eq(s.chatMessage.userId, u.id)).orderBy(asc(s.chatMessage.createdAt)).limit(200), consents(u.id)]), ai = provider();
+  return <><PageHead title="Training companion">Ask about your plan, progress or a training term. It reads only your own records, and it is not a person or a coach.</PageHead><Chat initial={m} minor={isMinor(u.profile)} mode={!ai ? "none" : c.ai_processing?.granted ? "ai" : "off"} provider={ai?.name ?? ""} /></>; }

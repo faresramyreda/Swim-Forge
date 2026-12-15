@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" aria-label="Loading" className="space-y-6"><div className="h-10 w-64 rounded-lg bg-sunk" /><div className="h-40 rounded-2xl bg-sunk" /><div className="grid gap-6 lg:grid-cols-2"><div className="h-56 rounded-2xl bg-sunk" /><div className="h-56 rounded-2xl bg-sunk" /></div></div>; }
